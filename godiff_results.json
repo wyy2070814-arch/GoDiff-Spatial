@@ -1,0 +1,184 @@
+{
+  "device": "cuda",
+  "dataset": {
+    "total_games": 300,
+    "total_states": 1500,
+    "train_states": 1000,
+    "val_states": 250,
+    "test_states": 250,
+    "mc_rollouts_per_state": 24,
+    "komi": 5.5
+  },
+  "burnside_3x3_orbits": {
+    "raw_3x3_states": 19683,
+    "d4_orbits_exact": 2862,
+    "d4_burnside_formula": 2862,
+    "d4_compression_ratio": 6.877,
+    "d4_z2_orbits_exact": 1444,
+    "d4_z2_compression_ratio": 13.631
+  },
+  "analytical_baselines": {
+    "StoneLiberty": {
+      "own_mae": 0.3704,
+      "own_acc": 0.6977,
+      "score_mae": 10.662,
+      "score_rmse": 13.472,
+      "win_auroc": 0.8175,
+      "win_brier": 0.1774
+    },
+    "Bouzy_Morph": {
+      "own_mae": 0.3557,
+      "own_acc": 0.6848,
+      "score_mae": 12.57,
+      "score_rmse": 16.0,
+      "win_auroc": 0.7052,
+      "win_brier": 0.2218
+    },
+    "IsoPoisson_PDE": {
+      "own_mae": 0.2963,
+      "own_acc": 0.8217,
+      "score_mae": 13.438,
+      "score_rmse": 16.861,
+      "win_auroc": 0.6193,
+      "win_brier": 0.2456
+    },
+    "AM_GDF_Proposed": {
+      "own_mae": 0.2599,
+      "own_acc": 0.862,
+      "score_mae": 9.98,
+      "score_rmse": 12.617,
+      "win_auroc": 0.8205,
+      "win_brier": 0.1745
+    }
+  },
+  "neural_ablation_suite": {
+    "CNN_RawOnly": {
+      "n_params": 243123,
+      "train_sec": 19.97,
+      "own_mae": 0.2043,
+      "own_acc": 0.9057,
+      "score_mae": 7.974,
+      "score_rmse": 10.295,
+      "win_auroc": 0.8596,
+      "win_brier": 0.1661,
+      "d4_equiv_err_own": 0.043865,
+      "d4_equiv_err_score": 1.018712
+    },
+    "GoField_wo_AMGDF": {
+      "n_params": 360435,
+      "train_sec": 40.71,
+      "own_mae": 0.1958,
+      "own_acc": 0.9166,
+      "score_mae": 7.586,
+      "score_rmse": 9.746,
+      "win_auroc": 0.8878,
+      "win_brier": 0.159,
+      "d4_equiv_err_own": 0.0,
+      "d4_equiv_err_score": 0.0
+    },
+    "GoField_Diff_10ch": {
+      "n_params": 357555,
+      "train_sec": 40.77,
+      "own_mae": 0.1941,
+      "own_acc": 0.9162,
+      "score_mae": 7.463,
+      "score_rmse": 9.571,
+      "win_auroc": 0.8799,
+      "win_brier": 0.1601,
+      "d4_equiv_err_own": 0.0,
+      "d4_equiv_err_score": 1e-06
+    },
+    "GoField_wo_GlobalAttn": {
+      "n_params": 249459,
+      "train_sec": 23.09,
+      "own_mae": 0.21,
+      "own_acc": 0.9007,
+      "score_mae": 8.114,
+      "score_rmse": 10.435,
+      "win_auroc": 0.8692,
+      "win_brier": 0.1693,
+      "d4_equiv_err_own": 0.0,
+      "d4_equiv_err_score": 0.0
+    },
+    "GoField_wo_D4TTA": {
+      "n_params": 362163,
+      "train_sec": 40.19,
+      "own_mae": 0.2018,
+      "own_acc": 0.9067,
+      "score_mae": 8.158,
+      "score_rmse": 10.482,
+      "win_auroc": 0.874,
+      "win_brier": 0.1708,
+      "d4_equiv_err_own": 0.043988,
+      "d4_equiv_err_score": 1.269128
+    },
+    "GoField_Full_18ch": {
+      "n_params": 362163,
+      "train_sec": 40.19,
+      "own_mae": 0.1991,
+      "own_acc": 0.9116,
+      "score_mae": 8.021,
+      "score_rmse": 10.292,
+      "win_auroc": 0.8746,
+      "win_brier": 0.1701,
+      "d4_equiv_err_own": 0.0,
+      "d4_equiv_err_score": 0.0
+    }
+  },
+  "closed_loop_mcts_tournament": {
+    "sims_per_move": 32,
+    "paired_games_per_matchup": 40,
+    "leaf_eval_mode": "Pure value + boundary-uncertainty PUCT prior (0 rollouts for AM-GDF & GoFieldNet)",
+    "results": {
+      "GoFieldNet_MCTS_vs_Tactical": {
+        "wins_a": 27,
+        "total_games": 40,
+        "win_rate_a": 0.675,
+        "wilson_95ci": [
+          0.5202,
+          0.7992
+        ],
+        "mean_score_margin_a": 4.33,
+        "mean_ms_per_move_a": 283.24,
+        "mean_ms_per_move_b": 0.06
+      },
+      "GoFieldNet_MCTS_vs_PureUCT": {
+        "wins_a": 22,
+        "total_games": 40,
+        "win_rate_a": 0.55,
+        "wilson_95ci": [
+          0.3983,
+          0.6929
+        ],
+        "mean_score_margin_a": 4.17,
+        "mean_ms_per_move_a": 216.28,
+        "mean_ms_per_move_b": 69.74
+      },
+      "AMGDF_MCTS_vs_PureUCT": {
+        "wins_a": 34,
+        "total_games": 40,
+        "win_rate_a": 0.85,
+        "wilson_95ci": [
+          0.7093,
+          0.9294
+        ],
+        "mean_score_margin_a": 31.18,
+        "mean_ms_per_move_a": 19.7,
+        "mean_ms_per_move_b": 72.97
+      },
+      "GoFieldNet_MCTS_vs_AMGDF_MCTS": {
+        "wins_a": 25,
+        "total_games": 40,
+        "win_rate_a": 0.625,
+        "wilson_95ci": [
+          0.4703,
+          0.7578
+        ],
+        "mean_score_margin_a": 5.7,
+        "mean_ms_per_move_a": 293.02,
+        "mean_ms_per_move_b": 36.28
+      }
+    }
+  },
+  "total_runtime_sec": 611.85
+}
